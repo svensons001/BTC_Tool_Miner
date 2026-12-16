@@ -1,5 +1,7 @@
 # BTC Tool Miner
 
+> **Experimental software:** BTC Tool Miner is in an experimental, early-alpha state and is intended for testing and development only. It is not production-ready; use it at your own risk.
+
 > **Important: two separate APK builds are required.** Use the **ARMv7/API17
 > APK** for 32-bit ARMv7 devices. Use the **ARM64/x86_64 APK** for modern
 > 64-bit ARM and x86 devices. These APK variants are not interchangeable.
