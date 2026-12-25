@@ -67,4 +67,4 @@ This list is incomplete. Additional devices and test reports are welcome.
 
 ## License
 
-This project is released under the **MIT License**. See [LICENSE](LICENSE).
+MIT License - Copyright (c) 2026 Sven Hotzkow
