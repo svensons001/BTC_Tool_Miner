@@ -48,10 +48,20 @@ jobs:
           sudo apt-get install -y -qq glslang-tools
           command -v glslangValidator
 
+      - name: Fetch newer Vulkan headers
+        # NDK 21.4 ships Vulkan 1.1 headers, but vulkan_miner.c uses 1.2 types
+        # (VK_API_VERSION_1_2, VkPhysicalDeviceDriverProperties). Header-only,
+        # passed to the compiler through CPATH so no build file changes.
+        run: |
+          git clone --depth 1 --branch v1.3.290 \
+            https://github.com/KhronosGroup/Vulkan-Headers.git /tmp/vulkan-headers
+          test -f /tmp/vulkan-headers/include/vulkan/vulkan_core.h
+
       - name: Build project
         env:
           GRADLE_OPTS: ""
           JAVA_OPTS: ""
+          CPATH: /tmp/vulkan-headers/include
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Perform CodeQL Analysis
