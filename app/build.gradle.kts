@@ -18,6 +18,12 @@ android {
         externalNativeBuild {
             cmake {
                 abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
+                // CI only: the native code links against Vulkan, whose stub library
+                // exists from API 24 on, while the app targets API 17. Setting the
+                // platform higher only for the CI build keeps local builds unchanged.
+                if (System.getenv("MINER_CI_API24") != null) {
+                    arguments += "-DANDROID_PLATFORM=android-24"
+                }
             }
         }
     }
