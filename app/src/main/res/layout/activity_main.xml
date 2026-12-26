@@ -32,6 +32,13 @@
         android:paddingStart="24dp"
         android:paddingEnd="24dp"
         android:paddingTop="16dp">
+        <!-- Placeholder restored: MainActivity measures this view to derive the
+             dashboard header tap zone. Replace with the real header row. -->
+        <View
+            android:id="@+id/dashboard_header_row"
+            android:layout_width="match_parent"
+            android:layout_height="1dp" />
+
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_config"
@@ -89,6 +96,34 @@
             android:textColor="?android:attr/textColorSecondary"
             android:textSize="12sp"
             android:visibility="gone" />
+
+        <!-- Placeholder restored: shown when auto tuning by battery temperature is
+             active; MainActivity writes the throttle in seconds into the value view. -->
+        <LinearLayout
+            android:id="@+id/auto_tune_block"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/auto_tune_on"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/auto_tune_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="—"
+                android:textColor="@color/bitcoin_orange"
+                android:textSize="14sp" />
+        </LinearLayout>
 
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/dashboard_pager"
