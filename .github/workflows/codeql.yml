@@ -40,6 +40,14 @@ jobs:
           languages: java-kotlin, c-cpp
           build-mode: manual
 
+      - name: Install shader compiler
+        # app/src/main/cpp/CMakeLists.txt aborts with FATAL_ERROR when neither
+        # glslangValidator nor glslc is on PATH; the GPU build needs one of them.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq glslang-tools
+          command -v glslangValidator
+
       - name: Build project
         env:
           GRADLE_OPTS: ""
