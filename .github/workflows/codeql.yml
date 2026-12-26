@@ -62,6 +62,8 @@ jobs:
           GRADLE_OPTS: ""
           JAVA_OPTS: ""
           CPATH: /tmp/vulkan-headers/include
+          # build.gradle.kts raises the native platform to API 24 only when this is set
+          MINER_CI_API24: "1"
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Perform CodeQL Analysis
